@@ -1,0 +1,50 @@
+1.a x=0 é uma atribuiçao e x == 0 é uma comparaçao
+1.b o valor 0 é falso e oq for difente de 0 e verdade
+1.c sera executado. de acordo com o padrao ansi c, como o resultado e diferente de 0, a condiçao é tratada como verdadeira
+
+2.a saida vai ser a opçao b porque x > 10 é verdade, mas y nao é maior que 10, por isso ele printa o else
+2.b associa-se sempre ao if mais próximo que ainda não possui um else
+2.c 
+if (x > 10) {
+    if (y > 10) {
+        printf("Opção A\n");
+    }
+} else {
+    printf("Opção B\n");
+}
+
+3.a avalia media >= 7.0. Se verdadeiro, atribui 'A'; se falso, atribui 'R'. Para media = 6.8, a condição é falsa e armazena 'R' em situacao
+3.b 
+if (media >= 7.0) {
+    situacao = 'A';
+} else {
+    situacao = 'R';
+}
+3.c nao. O operador ternário é uma expressão projetada para retornar um valor simples
+
+4.a Prata 
+    Ouro
+(o programa salta para o case 2 e, como não existe a instrução break ao fim dele, a execução continua para o case 3 até encontrar um break)
+4.b o break interrompe a execução do switch e desvia o fluxo para fora do bloco. A omissão do break gera o efeito chamado fall-through
+4.c apenas tipos inteiros (int, char, long). nao é permitido usar folat nem double pois o switch necessita de valores exatos 
+
+5.a Saída exata a = 0, b = 5, c = 8. Como a != 0 é falso (0 != 0), a avaliação do operador && é interrompida. O incremento ++b é ignorado, mantendo b = 5. O fluxo segue para o else, executando c = 10 - 2 = 8
+5.b && (e) - se o primeiro termo for falso, o segundo nao é avaliado
+    || (ou) - se o primeiro termo for verdadeiro, o segundo nao é avaliado
+5.c b = 5 e c = 20. Como a == 0 é verdadeiro, o || aplica o curto-circuito (não avalia ++b > 5), e o bloco do if é executado (c = 10 + 10 = 20)
+
+6.a Idoso
+    Adulto
+    jovem
+(os comandos if são avaliados de maneira independente. Para idade = 65, as condições >= 60, >= 18 e >= 12 resultam todas em verdadeiro)
+6.b com ifs independentes, todas as condições são testadas. Na cadeia else-if, a execução para na primeira condição verdadeira encontrada, ignorando as demais
+6.c 
+if (idade >= 60) {
+    printf("Idoso\n");
+} else if (idade >= 18) {
+    printf("Adulto\n");
+} else if (idade >= 12) {
+    printf("Jovem\n");
+} else {
+    printf("Criança\n");
+}
